@@ -2148,6 +2148,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "roxmltree"
+version = "0.20.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6c20b6793b5c2fa6553b250154b78d6d0db37e72700ae35fad9387a46f487c97"
+
+[[package]]
 name = "rsa"
 version = "0.9.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2454,6 +2460,7 @@ dependencies = [
  "soat-apps",
  "soat-auth",
  "soat-b2b",
+ "soat-bills",
  "soat-cart",
  "soat-catalog",
  "soat-channels",
@@ -2568,6 +2575,19 @@ dependencies = [
  "soat-module",
  "soat-orders",
  "soat-payments",
+ "soat-tenancy",
+ "sqlx",
+ "zapline",
+]
+
+[[package]]
+name = "soat-bills"
+version = "0.0.1"
+dependencies = [
+ "serde",
+ "serde_json",
+ "soat-core",
+ "soat-module",
  "soat-tenancy",
  "sqlx",
  "zapline",
@@ -2695,6 +2715,7 @@ dependencies = [
  "aes-gcm",
  "flate2",
  "getrandom 0.2.17",
+ "roxmltree",
  "serde",
  "serde_json",
  "sha2",

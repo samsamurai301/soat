@@ -34,6 +34,7 @@ mod api;
 mod apps;
 mod assistant;
 mod b2b;
+mod bills;
 mod blog;
 mod builder;
 mod campaigns;
@@ -190,6 +191,13 @@ impl Module for Admin {
             discounts::delete,
         ))
         .mount((reviews::list, reviews::act))
+        .mount((
+            bills::list,
+            bills::upload,
+            bills::show,
+            bills::download,
+            bills::act,
+        ))
         .mount((analytics::page,))
         .mount((
             campaigns::list,

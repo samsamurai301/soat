@@ -1,0 +1,31 @@
+<div class="head">
+  <h1>Bills</h1>
+  <nav class="tabs" aria-label="Bills by status">
+    <a href="{{ base }}/bills"{{#if status.received }} aria-current="page"{{/if}}>To check</a>
+    <a href="{{ base }}/bills?status=approved"{{#if status.approved }} aria-current="page"{{/if}}>Approved</a>
+    <a href="{{ base }}/bills?status=paid"{{#if status.paid }} aria-current="page"{{/if}}>Paid</a>
+    <a href="{{ base }}/bills?status=rejected"{{#if status.rejected }} aria-current="page"{{/if}}>Rejected</a>
+    <a href="{{ base }}/bills?status=all"{{#if status.all }} aria-current="page"{{/if}}>All</a>
+  </nav>
+</div>
+{{#if error }}<p class="error" role="alert">{{ error }}</p>{{/if}}
+<section class="panel">
+  <h2>Take in a bill</h2>
+  <form method="post" action="{{ base }}/bills" enctype="multipart/form-data" class="inline" hx-boost="false">
+    <label>E-invoice XML (Peppol, XRechnung, Factur-X or ZUGFeRD) <input type="file" name="file" accept=".xml,application/xml,text/xml" required></label>
+    <button class="button">Take in</button>
+  </form>
+</section>
+{{#if bills }}
+<table class="table">
+  <thead><tr><th>Supplier</th><th>Number</th><th>Issued</th><th>Due</th><th class="num">Total</th><th>Status</th></tr></thead>
+  <tbody>{{#each bills }}<tr>
+    <td><a href="{{ base }}/bills/{{ id }}">{{ supplier_name }}</a>{{#if problems }} <span class="badge">check sums</span>{{/if}}</td>
+    <td>{{ number }}{{#if credit_note }} <span class="muted">(credit note)</span>{{/if}}</td>
+    <td>{{ issue_date }}</td>
+    <td>{{ due_date }}</td>
+    <td class="num">{{ gross }}</td>
+    <td><span class="badge">{{ status }}</span></td>
+  </tr>{{/each}}</tbody>
+</table>
+{{else}}<p class="muted">No bills here. Take in the XML a supplier sent you.</p>{{/if}}

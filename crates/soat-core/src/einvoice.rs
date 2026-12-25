@@ -260,7 +260,12 @@ pub fn iban_in(text: &str) -> Option<String> {
 }
 
 /// Whether `iban` (no spaces, uppercase) has right check digits (ISO 13616).
-fn iban_valid(iban: &str) -> bool {
+///
+/// ```
+/// assert!(soat_core::einvoice::iban_valid("DE89370400440532013000"));
+/// assert!(!soat_core::einvoice::iban_valid("DE89370400440532013001"));
+/// ```
+pub fn iban_valid(iban: &str) -> bool {
     let b = iban.as_bytes();
     if b.len() < 15
         || b.len() > 34

@@ -32,6 +32,7 @@ pub mod pdf;
 pub mod peppol;
 mod permission;
 pub mod privacy;
+pub mod received;
 pub mod rules;
 pub mod secret;
 pub mod shopify;

@@ -31,6 +31,8 @@ const FILES: &[(&str, &str)] = &[
     ("app_authorize", include_str!("../admin/app_authorize.html")),
     ("giftcards", include_str!("../admin/giftcards.html")),
     ("reviews", include_str!("../admin/reviews.html")),
+    ("bills", include_str!("../admin/bills.html")),
+    ("bill", include_str!("../admin/bill.html")),
     ("analytics", include_str!("../admin/analytics.html")),
     ("campaigns", include_str!("../admin/campaigns.html")),
     ("subscriptions", include_str!("../admin/subscriptions.html")),

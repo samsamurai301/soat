@@ -135,6 +135,13 @@ async fn every_page_passes_the_accessibility_checks() {
             "/api/blog/posts",
             json!({ "title": "Hello world", "excerpt": "We opened.", "body": "We *opened*.", "tags": ["News"], "published": true }),
         ),
+        (
+            "/api/bills",
+            json!({ "xml": soat_core::einvoice::xml(
+                &soat_core::einvoice::example(),
+                soat_core::einvoice::Format::Peppol,
+            ) }),
+        ),
     ] {
         c.post(path)
             .header("x-soat-tenant", "acme")
