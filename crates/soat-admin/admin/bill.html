@@ -1,0 +1,52 @@
+<div class="head">
+  <h1>{{ page_title }}</h1>
+  <a href="{{ base }}/bills">All bills</a>
+</div>
+<p><span class="badge">{{ bill.status }}</span> {{ bill.kind }}, issued {{ bill.issue_date }}{{#if bill.due_date }}, due {{ bill.due_date }}{{/if}} <span class="muted">· came by {{ bill.source }}</span></p>
+{{#if bill.problems }}
+<div class="error" role="alert">
+  <p><strong>The sums do not add up. Check with the supplier before paying.</strong></p>
+  <ul>{{#each bill.problems }}<li>{{ this }}</li>{{/each}}</ul>
+</div>
+{{/if}}
+<div class="columns">
+  <section class="panel wide">
+    <h2>Lines</h2>
+    <table class="table">
+      <thead><tr><th>Item</th><th class="num">Qty</th><th>VAT</th><th class="num">Net</th></tr></thead>
+      <tbody>{{#each bill.lines }}<tr><td>{{ name }}</td><td class="num">{{ quantity }} <span class="muted">{{ unit }}</span></td><td>{{ category }} {{ rate }}</td><td class="num">{{ net }}</td></tr>{{/each}}</tbody>
+    </table>
+    <dl class="totals">
+      <dt>Net</dt><dd>{{ bill.net }}</dd>
+      <dt>VAT</dt><dd>{{ bill.tax }}</dd>
+      <dt><strong>Total</strong></dt><dd><strong>{{ bill.gross }}</strong></dd>
+      <dt>To pay</dt><dd>{{ bill.payable }}</dd>
+    </dl>
+  </section>
+  <section class="panel">
+    <h2>Supplier</h2>
+    <p>{{ bill.supplier_name }}</p>
+    {{#if bill.supplier_vat }}<p>VAT number {{ bill.supplier_vat }}</p>{{/if}}
+    {{#if bill.supplier_endpoint }}<p>Peppol {{ bill.supplier_endpoint }}</p>{{/if}}
+    <h3>Payment</h3>
+    {{#if bill.iban }}<p>IBAN {{ bill.iban }}</p>{{else}}<p class="muted">No bank account given.</p>{{/if}}
+    {{#if bill.payment_terms }}<p>{{ bill.payment_terms }}</p>{{/if}}
+    <h3>Made out to</h3>
+    <p>{{ bill.buyer_name }}{{#if bill.buyer_vat }}, VAT number {{ bill.buyer_vat }}{{/if}}</p>
+    {{#if bill.order_reference }}<p>Your order {{ bill.order_reference }}</p>{{/if}}
+    {{#if bill.buyer_reference }}<p>Your reference {{ bill.buyer_reference }}</p>{{/if}}
+    <p><a href="{{ base }}/bills/{{ bill.id }}/xml" hx-boost="false">Download the XML</a></p>
+  </section>
+</div>
+<section class="panel">
+  <h2>Decide</h2>
+  <div class="inline tight">
+    {{#if bill.can_approve }}<form method="post" action="{{ base }}/bills/{{ bill.id }}/approve"><button class="button">Approve for payment</button></form>{{/if}}
+    {{#if bill.can_pay }}<form method="post" action="{{ base }}/bills/{{ bill.id }}/pay"><button class="button">Mark paid</button></form>{{/if}}
+    {{#if bill.can_reject }}<form method="post" action="{{ base }}/bills/{{ bill.id }}/reject"><button class="button secondary">Reject</button></form>{{/if}}
+  </div>
+  <form method="post" action="{{ base }}/bills/{{ bill.id }}/note" class="form">
+    <label>Note <textarea name="note" rows="2" maxlength="2000">{{ bill.note }}</textarea></label>
+    <button class="button secondary">Save note</button>
+  </form>
+</section>

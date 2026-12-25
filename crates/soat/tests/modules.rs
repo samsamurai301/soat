@@ -52,6 +52,8 @@ fn module_list_is_valid_and_ordered() {
     expected.push("pos");
     #[cfg(feature = "peppol")]
     expected.push("peppol");
+    #[cfg(feature = "bills")]
+    expected.push("bills");
     #[cfg(feature = "marketplaces")]
     expected.push("marketplaces");
     #[cfg(feature = "privacy")]

@@ -145,3 +145,28 @@ few lines. Other adapters implement `soat_peppol::AccessPoint` and are
 registered with `Peppol::new().with(adapter)`.
 
 Not yet: receiving e-invoices.
+
+## Receiving bills
+
+Suppliers send e-invoices too. The `bills` module (feature `bills`, on by
+default) takes them in: `POST /api/bills` with `{"xml": "…"}` reads a
+Peppol BIS Billing 3.0 or other UBL 2.1 `Invoice` or `CreditNote`, an
+XRechnung, or the XML of a Factur-X / ZUGFeRD invoice (CII), up to 2 MB.
+In the admin, **Bills** takes the XML file.
+
+What the document says is kept beside its unchanged XML (the legal
+invoice, at `GET /api/bills/{id}/xml`): the supplier's name, VAT number and
+Peppol id, the lines, the totals, the due date and the IBAN. Sums that do
+not add up are listed in `problems` by EN 16931's rule (`BR-CO-10` the
+lines, `BR-CO-13` the total without VAT, `BR-CO-15` with VAT, `BR-CO-16` the
+amount due), and an IBAN with wrong check digits is flagged, so staff check
+with the supplier before paying.
+
+A bill is `received`, then `approved` or `rejected`, then `paid`
+(`PATCH /api/bills/{id}`). Staff (`bills:write`) take bills in, note on them
+and reject them; approving and marking paid needs `bills:approve`, which
+the built-in staff role does not have. A paid bill stays paid. The same
+supplier's number is taken once (409 `duplicate_bill`), whichever syntax
+it came in, so a bill sent by email and over Peppol is not paid twice.
+
+XML is parsed without DTDs, so entities cannot expand or reach files.
